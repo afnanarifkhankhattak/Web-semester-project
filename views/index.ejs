@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+<h1>Our Products</h1>
+<div class="row">
+  <% products.forEach(p => { %>
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="<%= p.image_url %>" class="card-img-top" alt="<%= p.name %>">
+        <div class="card-body">
+          <h5 class="card-title"><%= p.name %></h5>
+          <p class="card-text"><%= p.description %></p>
+          <p><strong>$<%= p.price %></strong> | Stock: <%= p.stock %></p>
+          <% if (locals.user) { %>
+            <form action="/cart/add" method="POST" class="d-flex">
+              <input type="hidden" name="product_id" value="<%= p.id %>">
+              <input type="number" name="quantity" value="1" min="1" max="<%= p.stock %>" class="form-control me-2" style="width:70px">
+              <button class="btn btn-success">Add to Cart</button>
+            </form>
+          <% } else { %>
+            <a href="/login" class="btn btn-outline-success">Login to buy</a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<h1>My Orders</h1>
+<% orders.forEach(order => { %>
+  <div class="card mb-3">
+    <div class="card-header">
+      Order #<%= order.id %> | Status: <strong><%= order.status %></strong> | Total: $<%= order.total_amount %>
+    </div>
+    <div class="card-body">
+      <ul>
+        <% order.items.forEach(item => { %>
+          <li><%= item.name %> x <%= item.quantity %> ( $<%= item.price %> each )</li>
+        <% }) %>
+      </ul>
+      <small><%= order.created_at %></small>
+      <% if (order.status === 'Pending') { %>
+        <form action="/orders/cancel/<%= order.id %>" method="POST" class="mt-2">
+          <button class="btn btn-warning btn-sm">Cancel Order</button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+<% }) %>
+<%- include('partials/footer') %>

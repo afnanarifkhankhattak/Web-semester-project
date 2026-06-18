@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<h1>Checkout</h1>
+<h3>Order Summary</h3>
+<ul>
+  <% items.forEach(item => { %>
+    <li><%= item.name %> x <%= item.quantity %> - $<%= item.subtotal %></li>
+  <% }) %>
+</ul>
+<h4>Total: $<%= total %></h4>
+<form action="/cart/place-order" method="POST">
+  <input name="shipping_address" placeholder="Delivery Address" class="form-control mb-2" required>
+  <select name="payment_method" class="form-select mb-2">
+    <option value="COD">Cash on Delivery</option>
+    <option value="Card">Credit Card (Dummy)</option>
+  </select>
+  <button class="btn btn-success">Place Order</button>
+</form>
+<%- include('partials/footer') %>

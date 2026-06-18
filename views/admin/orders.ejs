@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+<h1>All Orders</h1>
+<table class="table table-striped">
+  <thead><tr><th>ID</th><th>User</th><th>Items</th><th>Total</th><th>Status</th><th>Update</th></tr></thead>
+  <tbody>
+    <% orders.forEach(order => { %>
+      <tr>
+        <td><%= order.id %></td>
+        <td><%= order.user_name %> (<%= order.user_email %>)</td>
+        <td><%= order.items.map(i => i.name).join(', ') %></td>
+        <td>$<%= order.total_amount %></td>
+        <td><%= order.status %></td>
+        <td>
+          <% if (order.status !== 'Delivered' && order.status !== 'Cancelled') { %>
+            <form action="/admin/orders/update-status" method="POST" class="d-flex">
+              <input type="hidden" name="order_id" value="<%= order.id %>">
+              <select name="status" class="form-select form-select-sm me-1">
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <button class="btn btn-sm btn-primary">Update</button>
+            </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

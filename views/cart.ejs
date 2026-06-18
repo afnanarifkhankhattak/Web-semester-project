@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+<h1>Shopping Cart</h1>
+<% if (items.length === 0) { %>
+  <p>Your cart is empty.</p>
+<% } else { %>
+  <table class="table">
+    <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+    <tbody>
+      <% items.forEach(item => { %>
+        <tr>
+          <td><%= item.name %></td>
+          <td>$<%= item.price %></td>
+          <td>
+            <form action="/cart/update/<%= item.cart_id %>" method="POST" class="d-flex">
+              <input type="number" name="quantity" value="<%= item.quantity %>" min="1" class="form-control me-1" style="width:80px">
+              <button class="btn btn-sm btn-outline-secondary">Update</button>
+            </form>
+          </td>
+          <td>$<%= item.subtotal %></td>
+          <td>
+            <form action="/cart/remove/<%= item.cart_id %>" method="POST">
+              <button class="btn btn-sm btn-danger">Remove</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <h4>Total: $<%= total %></h4>
+  <a href="/cart/checkout" class="btn btn-primary">Proceed to Checkout</a>
+<% } %>
+<%- include('partials/footer') %>
